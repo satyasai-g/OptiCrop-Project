@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}OptiCrop - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center shadow-sm">
+    <h1 class="display-4 fw-bold text-success"><i class="fa-solid fa-seedling"></i> Welcome to OptiCrop</h1>
+    <p class="lead mt-3 text-muted">A Machine Learning Based Crop Recommendation System designed to help farmers select the best crop for cultivation based on soil nutrients and climatic parameters.</p>
+    <hr class="my-4">
+    <p>Using predictive analytics powered by algorithms like Random Forest, KNN, Decision Tree, and Logistic Regression to optimize crop yield.</p>
+    <a class="btn btn-green btn-lg mt-2 shadow-sm" href="{{ url_for('predict') }}" role="button">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Try Prediction Now
+    </a>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-5 text-success mb-3">
+                    <i class="fa-solid fa-flask-vial"></i>
+                </div>
+                <h5 class="card-title fw-bold">Soil Nutrients Check</h5>
+                <p class="card-text text-muted">Examines vital macronutrients: Nitrogen (N), Phosphorus (P), and Potassium (K) to assess soil fertility and recommend the exact match for crop requirements.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-5 text-success mb-3">
+                    <i class="fa-solid fa-cloud-sun-rain"></i>
+                </div>
+                <h5 class="card-title fw-bold">Environmental Parameters</h5>
+                <p class="card-text text-muted">Integrates environmental indicators like temperature, humidity, rainfall volume, and soil pH values to ensure crops will thrive in local climatic zones.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-5 text-success mb-3">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h5 class="card-title fw-bold">Multi-Model Analysis</h5>
+                <p class="card-text text-muted">Trains and compares 4 classification models, automatically executing predictions with the highest accuracy supervised model (Random Forest Classifier).</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-5 p-4 border-0 shadow-sm">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h3 class="text-success fw-bold">How does it work?</h3>
+            <p class="text-muted">
+                1. Input the soil macronutrients (N, P, K) obtained from standard soil test reports. <br>
+                2. Input environmental values: temperature, humidity, soil pH, and seasonal rainfall levels. <br>
+                3. The system processes these inputs using a fitted Standard Scaler.<br>
+                4. The optimized Machine Learning model recommends the crop that matches these conditions, maximizing success.
+            </p>
+        </div>
+        <div class="col-md-4 text-center">
+            <i class="fa-solid fa-dharmachakra fa-spin text-success" style="font-size: 8rem; opacity: 0.15;"></i>
+        </div>
+    </div>
+</div>
+{% endblock %}

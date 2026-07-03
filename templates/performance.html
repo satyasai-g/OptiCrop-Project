@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}OptiCrop - Model Performance{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-success fw-bold border-bottom pb-2">
+                <i class="fa-solid fa-square-poll-vertical"></i> Machine Learning Model Performance
+            </h2>
+            <p class="text-muted">Below are the comparative details of the machine learning algorithms trained on the <strong>Crop Recommendation Dataset</strong> (2,200 records).</p>
+        </div>
+    </div>
+
+    <!-- Dataset Summary Stats -->
+    <div class="row mb-4 text-center g-3">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white">
+                <h4 class="text-success fw-bold mb-1">{{ stats.total_records }}</h4>
+                <small class="text-muted text-uppercase fw-semibold">Total Records</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white">
+                <h4 class="text-success fw-bold mb-1">{{ stats.features_count }}</h4>
+                <small class="text-muted text-uppercase fw-semibold">Input Features</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white">
+                <h4 class="text-success fw-bold mb-1">{{ stats.classes_count }}</h4>
+                <small class="text-muted text-uppercase fw-semibold">Target Crop Classes</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white">
+                <h4 class="text-success fw-bold mb-1">{{ "%.4f"|format(silhouette_score) }}</h4>
+                <small class="text-muted text-uppercase fw-semibold">K-Means Silhouette (k=22)</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Metrics Table -->
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-header bg-success text-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="fa-solid fa-table"></i> Supervised Classifier Evaluation Metrics</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 text-center">
+                    <thead>
+                        <tr class="table-dark">
+                            <th>Model Name</th>
+                            <th>Accuracy</th>
+                            <th>Precision (Weighted)</th>
+                            <th>Recall (Weighted)</th>
+                            <th>F1-Score (Weighted)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for model_name, metric in metrics.items() %}
+                        <tr>
+                            <td class="text-start ps-4"><strong>{{ model_name }}</strong></td>
+                            <td class="fw-bold">{{ "%.2f"|format(metric.accuracy * 100) }}%</td>
+                            <td>{{ "%.4f"|format(metric.precision) }}</td>
+                            <td>{{ "%.4f"|format(metric.recall) }}</td>
+                            <td>{{ "%.4f"|format(metric.f1_score) }}</td>
+                            <td>
+                                {% if model_name == best_model_name %}
+                                <span class="badge bg-success"><i class="fa-solid fa-star"></i> Selected Best</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Trained</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-light text-muted small">
+            Note: All models are evaluated using an 80/20 train/test split. The system automatically selects the supervised classifier with the highest classification accuracy for deployment.
+        </div>
+    </div>
+
+    <!-- Plots and Visualizations -->
+    <h3 class="text-success fw-bold mb-4 border-bottom pb-2"><i class="fa-solid fa-image"></i> Performance Plots</h3>
+    
+    <div class="row g-4">
+        <!-- Plot 1: Accuracy Comparison -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-success">Model Accuracy Comparison</h5>
+                    <p class="card-text text-muted small">Graphical comparison of the classification accuracy across trained classifiers. Random Forest demonstrates high accuracy due to its ensemble bagging architecture.</p>
+                    <img src="/plots/accuracy_comparison.png" alt="Accuracy Comparison Plot" class="performance-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 2: Feature Importance -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-success">Feature Importance (Random Forest)</h5>
+                    <p class="card-text text-muted small">Highlights the relative impact of each environmental and soil nutrient feature. Typically, rainfall and humidity have major predictive weights for target crops.</p>
+                    <img src="/plots/feature_importance.png" alt="Feature Importance Plot" class="performance-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <!-- Plot 3: Confusion Matrix -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-success">Confusion Matrix (Best Model: {{ best_model_name }})</h5>
+                    <p class="card-text text-muted small">Illustrates actual vs. predicted labels for all 22 crop classes. Solid diagonal bands reflect high correct classification counts with minimal class leakage.</p>
+                    <img src="/plots/confusion_matrix.png" alt="Confusion Matrix Plot" class="performance-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Plot 4: Correlation Heatmap -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-success">Correlation Heatmap</h5>
+                    <p class="card-text text-muted small">Measures linear relationships between input features (N, P, K, pH, temp, humidity, rainfall). Identifies multicollinearity factors like Potassium (K) and Phosphorus (P).</p>
+                    <img src="/plots/heatmap.png" alt="Correlation Heatmap Plot" class="performance-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2 mb-5">
+        <!-- Plot 5: K-Means Elbow Curve -->
+        <div class="col-md-6 mx-auto">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-bold text-success text-start">Unsupervised Analysis: K-Means Elbow Curve</h5>
+                    <p class="card-text text-muted small text-start">Calculates WCSS (Within-Cluster Sum of Squares) for k ranging from 1 to 10. Used in agricultural cluster studies to understand natural groupings of similar climate regimes.</p>
+                    <img src="/plots/elbow_curve.png" alt="Elbow Curve Plot" class="performance-img" style="max-height: 400px; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

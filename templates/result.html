@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}OptiCrop - Prediction Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card result-card shadow-sm border-0 mb-4">
+            <div class="card-body text-center p-5">
+                <div class="text-success display-3 mb-3">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h4 class="text-muted text-uppercase tracking-wider mb-2">Recommended Crop</h4>
+                <div class="crop-badge font-monospace fw-bold">{{ crop_name.capitalize() }}</div>
+                
+                <div class="confidence-value mb-4">
+                    <i class="fa-solid fa-circle-info"></i> Prediction Confidence: <strong>{{ "%.2f"|format(confidence) }}%</strong>
+                </div>
+
+                <div class="alert alert-success bg-white border border-success-subtle text-start p-4 mb-4">
+                    <h5 class="alert-heading text-success fw-bold"><i class="fa-solid fa-quote-left"></i> Summary</h5>
+                    <p class="mb-2">"Based on the provided soil nutrients and environmental conditions, the model recommends growing <strong>{{ crop_name.capitalize() }}</strong>."</p>
+                    <hr>
+                    <p class="mb-0 text-muted">{{ description }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inputs Summary -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-secondary text-white py-3">
+                <h5 class="mb-0"><i class="fa-solid fa-list-check"></i> Provided Soil & Climate parameters</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover table-striped mb-0">
+                    <thead>
+                        <tr class="table-dark">
+                            <th>Parameter</th>
+                            <th>Value Entered</th>
+                            <th>Unit / Metric</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nitrogen (N)</strong></td>
+                            <td>{{ form_data.N }}</td>
+                            <td>mg/kg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phosphorus (P)</strong></td>
+                            <td>{{ form_data.P }}</td>
+                            <td>mg/kg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Potassium (K)</strong></td>
+                            <td>{{ form_data.K }}</td>
+                            <td>mg/kg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Temperature</strong></td>
+                            <td>{{ form_data.temperature }}</td>
+                            <td>&deg;C</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Humidity</strong></td>
+                            <td>{{ form_data.humidity }}</td>
+                            <td>%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>pH Level</strong></td>
+                            <td>{{ form_data.ph }}</td>
+                            <td>pH Scale (0-14)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rainfall</strong></td>
+                            <td>{{ form_data.rainfall }}</td>
+                            <td>mm</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('predict') }}" class="btn btn-outline-green px-4 py-2">
+                <i class="fa-solid fa-arrow-left"></i> Predict Again
+            </a>
+            <a href="{{ url_for('performance') }}" class="btn btn-green px-4 py-2">
+                <i class="fa-solid fa-chart-line"></i> View Model Performance
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

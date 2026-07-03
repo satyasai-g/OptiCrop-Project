@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}OptiCrop - About Project{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-success fw-bold border-bottom pb-2">
+                <i class="fa-solid fa-circle-info"></i> About OptiCrop Project
+            </h2>
+            <p class="text-muted">OptiCrop is a final-year B.Tech academic project designed to support farmers and agricultural enthusiasts in decision making.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <!-- Main Project Info -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 p-4 mb-4">
+                <h4 class="text-success fw-bold mb-3"><i class="fa-solid fa-bullseye"></i> Project Objective</h4>
+                <p>
+                    Traditional farming relies on historical intuition, which can sometimes lead to poor yield if weather patterns fluctuate or soil nutrition is depleted. 
+                    <strong>OptiCrop</strong> aims to solve this challenge by applying machine learning classification models. By inputting real-time soil values (N, P, K) and weather forecasts (temperature, humidity, pH, rainfall), the application suggests the crop with the highest success rate.
+                </p>
+                
+                <h5 class="text-success fw-bold mt-4 mb-3"><i class="fa-solid fa-gears"></i> Technical Architecture Workflow</h5>
+                <div class="bg-light p-3 rounded font-monospace small border">
+                    Crop_recommendation.csv (2,200 records)<br>
+                    &nbsp;&nbsp;└── Data Loading & Cleaning<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Detect missing values (isnull().sum()) -> handle via dropna()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Detect duplicate rows (duplicated()) -> remove via drop_duplicates()<br>
+                    &nbsp;&nbsp;└── Exploratory Data Analysis (Heatmap & Stats)<br>
+                    &nbsp;&nbsp;└── Feature Scaling (StandardScaler) & Label Encoding<br>
+                    &nbsp;&nbsp;└── Train/Test Split (80% Train, 20% Test)<br>
+                    &nbsp;&nbsp;└── Model Training & Evaluation<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Supervised: Logistic Reg., KNN, Decision Tree, Random Forest<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Unsupervised: K-Means Clustering (Elbow Method comparison)<br>
+                    &nbsp;&nbsp;└── Select Best Model -> Save as 'model.pkl'<br>
+                    &nbsp;&nbsp;└── Flask Web Application -> predict.html Form -> result.html Recommended Crop
+                </div>
+            </div>
+
+            <!-- Parameters Detail Card -->
+            <div class="card shadow-sm border-0 p-4">
+                <h4 class="text-success fw-bold mb-3"><i class="fa-solid fa-temperature-half"></i> Input Parameters Breakdown</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul>
+                            <li><strong>Nitrogen (N):</strong> Essential for leaf and vegetative growth.</li>
+                            <li><strong>Phosphorus (P):</strong> Drives root development and flower blooming.</li>
+                            <li><strong>Potassium (K):</strong> Essential for disease resistance and fruit size.</li>
+                            <li><strong>Temperature:</strong> Key atmospheric catalyst for crop respiration.</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul>
+                            <li><strong>Humidity:</strong> Moisture content in air; affects transpiration rates.</li>
+                            <li><strong>pH:</strong> Measures soil acidity or alkalinity. Affects nutrient absorption.</li>
+                            <li><strong>Rainfall:</strong> Direct source of natural irrigation and moisture level.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student details & Stack details -->
+        <div class="col-lg-4">
+            <!-- Team Info Card -->
+            <div class="card shadow-sm border-0 p-4 mb-4 text-center bg-white">
+                <h5 class="text-success fw-bold mb-3 border-bottom pb-2"><i class="fa-solid fa-graduation-cap"></i> Project Team Details</h5>
+                <div class="avatar mb-3 text-secondary">
+                    <i class="fa-solid fa-circle-user" style="font-size: 5rem;"></i>
+                </div>
+                <h6 class="fw-bold mb-1">Gowtham</h6>
+                <p class="text-muted small mb-3">Final Year B.Tech Student<br>Department of AIML</p>
+                <div class="text-start bg-light p-3 rounded border text-muted small">
+                    <strong>Project Guide:</strong> Dr. A. Prasad (Asst. Professor)<br>
+                    <strong>Academic Year:</strong> 2025 - 2026<br>
+                    <strong>Institution:</strong> Faculty of Engineering & Technology
+                </div>
+            </div>
+
+            <!-- Tech Stack Card -->
+            <div class="card shadow-sm border-0 p-4">
+                <h5 class="text-success fw-bold mb-3 border-bottom pb-2"><i class="fa-solid fa-code"></i> Technology Stack</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fa-brands fa-python text-success me-2"></i><strong>Python 3.10+</strong> (Backend Code)</li>
+                    <li class="mb-2"><i class="fa-solid fa-gears text-success me-2"></i><strong>Flask</strong> (Web Framework)</li>
+                    <li class="mb-2"><i class="fa-solid fa-chart-simple text-success me-2"></i><strong>Scikit-Learn</strong> (ML Models)</li>
+                    <li class="mb-2"><i class="fa-solid fa-database text-success me-2"></i><strong>Pandas & NumPy</strong> (Data Preprocessing)</li>
+                    <li class="mb-2"><i class="fa-solid fa-eye text-success me-2"></i><strong>Matplotlib & Seaborn</strong> (Plots)</li>
+                    <li class="mb-2"><i class="fa-brands fa-bootstrap text-success me-2"></i><strong>Bootstrap 5</strong> (Responsive UI)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
